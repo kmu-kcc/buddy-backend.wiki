@@ -1,10 +1,14 @@
 # Buddy Backend Request Response Specification
 
+---
+
 ## Contents
 1. Member
 2. Activity
 3. Fee
 4. Notification
+
+---
 
 1. Member
 
