@@ -1,4 +1,4 @@
-# Buddy Backend Response-Request Specification
+# Buddy Backend Request Response Specification
 
 ## Contents
 1. Member
