@@ -1,8 +1,7 @@
-# Buddy Backend Request Response Specification
-
----
+# Buddy Backend API Specification
 
 ## Contents
+
 1. Member
 2. Activity
 3. Fee
@@ -17,14 +16,14 @@
         | method | route |
         | :---: | :---: |
         | POST | /api/v1/member/signup |
-    
+
         - Request Format
             - id: (string) 학번
             - department: (string) 소속 학부
             - name: (string) 이름
-            - grade: (string) 학년
-            - attendance: (string) 재학 여부
-        
+            - grade: (number) 학년
+            - attendance: (number) 재학 여부
+
         - Request Body 예시
             ```json
             {
@@ -35,10 +34,10 @@
                 "attendance": "1",
             }
             ```
-        
+
         - Response Format
             - error: (string) 에러 메시지 (정상 처리 시 "")
-        
+
         - Response Body 예시
             ```json
             {
@@ -49,7 +48,9 @@
 2. Activity
 
 
+
 3. Fee
+
 
 
 4. Notification
