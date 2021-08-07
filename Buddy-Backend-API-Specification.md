@@ -91,7 +91,7 @@
 
         - Response
             - signups: (Array&lt;JSON&gt;) 회원 가입 신청자 목록
-            - error: (string) 에러 메시지 (로그인 성공 시 "")
+            - error: (string) 에러 메시지 (쿼리 성공 시 "")
 
         - Response Body example
             ```json
