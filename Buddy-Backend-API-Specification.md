@@ -654,6 +654,168 @@
             }
             ```
 
+    5. ApplyP - 활동 지원
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | PUT | /api/v1/activity/applyp | member |
+
+        - Request
+            - _id : (string) 활동 고유 ID
+            - member_id : (string) 활동 신청 회원 ID
+
+        - Request Body example
+            ```json
+            {
+                "_id": "610d4cfa567af2cc318e7f97",
+                "member_id": "20172227"
+            }
+
+        - Response
+            - error: (string) 에러 메시지 (활동 신청 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "error": ""
+            }
+            ```
+
+    6. Papplies - 활동 지원자 목록 조회
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | GET | /api/v1/activity/papplies | manager |
+
+        - Request
+            - _id : (string) 활동 고유 ID
+
+        - Request Body example
+            ```json
+            {
+                "_id": "610d4cfa567af2cc318e7f97"
+            }
+
+        - Response
+            - papplies: (Array&lt;JSON&gt;)활동 지원자 목록
+            - error: (string) 에러 메시지 (쿼리 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "data": {
+                    "papplies": [
+                        {
+                            "id": "20172229",
+                            "name": "권호석",
+                            "department": "나노전자물리학과",
+                            "grade": "1",
+                            "phone": "010-2021-0001",
+                            "email": "testmail1",
+                            "attendance": 0
+                        },
+                        {
+                            "id": "20171718",
+                            "name": "맹산하",
+                            "department": "정보보안암호수학과",
+                            "grade": "1",
+                            "phone": "010-2021-0001",
+                            "email": "hoseok1004@never.com",
+                            "attendance": 0
+                        }
+                    ]
+                },
+                "error": ""
+            }
+            ```
+
+    7. ApproveP - 활동 참여 승인
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | PUT | /api/v1/activity/approvep | manager |
+        
+        - Request
+            - _id: (string )활동 고유 ID
+            - member_ids: (Array&lt;string&gt;)참여 승인 회원 ID
+            
+        - Request Body example
+            ```json
+            {
+                "_id": "610d4cfa567af2cc318e7f97",
+                "member_ids": [
+                    "20172227",
+                    "20171718"
+                ]
+            }
+
+        - Response
+            - error: (string) 에러 메시지 (참여 승인 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "error": ""
+            }
+            ```
+
+    8. RejectP - 활동 참여 거절
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | PUT | /api/v1/activity/rejectp | manager |
+        
+        - Request
+            - _id : (string) 활동 고유 ID
+            - member_ids : (Array&lt;string&gt;) 참여 신청을 거절할 회원들의 ID List
+            
+        - Request Body example
+            ```json
+            {
+                "_id": "610d4cfa567af2cc318e7f97",
+                "member_ids": [
+                    "20172227",
+                    "20171718"
+                ]
+            }
+
+        - Response
+            - error: (string) 에러 메시지 (활동 참여 거절 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "error": ""
+            }
+            ```
+
+    9. CancleP - 활동 참여 신청 취소
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | PUT | /api/v1/activity/canclep | member |
+        
+        - Request
+            - _id : (string) 활동 고유 ID
+            - member_id : (string) 활동 참여를 취소 신청하는 회원의 ID
+
+        - Request Body example
+            ```json
+            {
+                "_id": "610d4cfa567af2cc318e7f97",
+                "member_id": "20172227"
+            }
+
+        - Response
+            - error: (string) 에러 메시지 (참여 신청 취소 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "error": ""
+            }
+            ```
+
 <br>
 
 3. Fee
@@ -751,6 +913,152 @@
                 "error": ""
             }
             ```
+
+    6. Dones - 회비 납부자 명단 조회
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | GET | /api/v1/fee/dones | manager|
+        
+        - Request
+            - year: (number) 납부자를 조회할 연도
+            - semester: (number) 납부자를 조회할 학기
+
+        - Request Body example
+            ```json
+            {
+                "year": 2021,
+                "semester": 1
+            }
+
+        - Response
+            - dones: (Array<JSON>) 회비 납부자 목록
+            - error: (string) 에러 메시지 (쿼리 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "data": {
+                    "dones": [
+                        {
+                            "id": "20172229",
+                            "name": "권호석",
+                            "department": "나노전자물리학과",
+                            "grade": "1",
+                            "phone": "010-2021-0001",
+                            "email": "testmail1",
+                            "attendance": 0
+                        },
+                        {
+                            "id": "20171718",
+                            "name": "맹산하",
+                            "department": "정보보안암호수학과",
+                            "grade": "1",
+                            "phone": "010-2021-0001",
+                            "email": "hoseok1004@never.com",
+                            "attendance": 0
+                        }
+                    ]
+                },
+                "error": ""
+            }
+            ```
+
+    7. Yets - 회비 미납자 명단 조회
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | GET | /api/v1/fee/yets | manager |
+        
+        - Request
+            - year:(number) 미납자를 조회할 연도
+            - semester:(number) 미납자를 조회할 학기
+            
+        - Request Body example
+            ```json
+            {
+                "year": 2021,
+                "semester": 1
+            }
+
+        - Response
+            - dones: (Array<JSON>) 미납자 목록
+            - error: (string) 에러 메시지 (쿼리 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "data": {
+                    "yets": [
+                        {
+                            "id": "20172229",
+                            "name": "권0석",
+                            "department": "나노전자물리학과",
+                            "grade": "1",
+                            "phone": "010-2021-0001",
+                            "email": "testmail1",
+                            "attendance": 0
+                        },
+                        {
+                            "id": "20171718",
+                            "name": "맹산0",
+                            "department": "정보보안암호수학과",
+                            "grade": "1",
+                            "phone": "010-2021-0001",
+                            "email": "hoseok1004@never.com",
+                            "attendance": 0
+                        }
+                    ]
+                },
+                "error": ""
+            }
+            ```
+    10. All - 회비 내역 조회
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | GET | /api/v1/fee/all | member |
+        
+        - Request
+            - year: (number) 회비 내역을 조회할 연도
+            - semester: (number) 회비 내역을 조회할 학기
+            
+        - Request Body example
+            ```json
+            {
+                "year": 2021,
+                "semester": 1
+            }
+
+        - Response
+            - logs: (Array<JSON>) 회비 내역
+            - error: (string) 에러 메시지 (쿼리 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "data": {
+                    "logs": [
+                          {
+                            "id": "610521781cc9c3cc51f7c06c",
+                            "member_id": "20172229",
+                            "amount": "15000",
+                            "type": "approved",
+                            "updated_at": "0"
+                          },
+                          {
+                            "id": "610521791cc9c3cc51f7c06d",
+                            "member_id": "20190002",
+                            "amount": "10000",
+                            "type": "approved",
+                            "updated_at": "0"
+                          }
+                    ]
+                },
+                "error": ""
+            }
+            ```
+
 <br>
 
 4. Notification
