@@ -585,7 +585,7 @@
 
         | method | route | priviledge |
         | :---: | :---: | :---: |
-        | POST | /api/v1/member/delete | manager |
+        | POST | /api/v1/activity/delete | manager |
 
         - Request
             - _id: (string) 삭제할 활동 id
@@ -742,7 +742,7 @@
 
         - Response
             - sum: (number) 총 납부한 회비 금액
-            - error: (string) 에러 메시지 (회비 납부 조회 성공 시 "")
+            - error: (string) 에러 메시지 (쿼리 성공 시 "")
 
         - Response Body example
             ```json
