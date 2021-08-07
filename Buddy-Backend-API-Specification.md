@@ -665,7 +665,7 @@
         | POST | /api/v1/fee/create | manager |
 
         - Request
-            - year: (number) 년도
+            - year: (number) 연도
             - semester: (number) 학기
             - amount: (number) 금액
 
@@ -696,7 +696,7 @@
 
         - Request
             - member_id: (string) 학번
-            - year: (number) 년도
+            - year: (number) 연도
             - semester: (number) 학기
             - amount: (number) 금액
 
@@ -728,7 +728,7 @@
 
         - Request
             - member_id: (string) 학번
-            - year: (number) 년도
+            - year: (number) 연도
             - semester: (number) 학기
 
         - Request Body example
