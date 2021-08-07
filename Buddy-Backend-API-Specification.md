@@ -511,7 +511,7 @@
         | POST | /api/v1/activity/search | member |
 
         - Request
-            - filter: (JSON) 검색하고자 하는 활동 정보 (종류, 참여자, 시작일, 종료일, 장소, 설명 중 0개 이상 택)
+            - filter: (JSON) 검색하고자 하는 활동 정보 (시작일, 종료일, 장소, 종류, 설명, 참여자 중 0개 이상 택)
 
         - Request Body example
             ```json
@@ -555,7 +555,7 @@
         | POST | /api/v1/activity/update | manager |
 
         - Request
-            - update: (JSON) 갱신하고자 하는 활동 정보 (종류, 참여자, 시작일, 종료일, 장소, 설명 중 0개 이상 택)
+            - update: (JSON) 갱신하고자 하는 활동 정보 (시작일, 종료일, 장소, 종류, 설명, 참여자 중 0개 이상 택)
 
         - Request Body example
             ```json
