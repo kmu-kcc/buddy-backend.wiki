@@ -504,10 +504,253 @@
 
 2. Activity
 
+    1. Search - 활동 검색
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/activity/search | member |
+
+        - Request
+            - filter: (JSON) 검색하고자 하는 활동 정보 (종류, 참여자, 시작일, 종료일, 장소, 설명 중 0개 이상 택)
+
+        - Request Body example
+            ```json
+            {
+                "filter": {
+                    "start": "1628249722",
+                    "end": "1628249722",
+                    "place": "cafe",
+                    "type": "study",
+                    "description": "Study",
+                    "participants: "홍길동",
+                }
+            }
+            ```
+
+        - Response
+            - activitys: (Array&lt;string&gt;) 활동 검색 결과
+            - error: (string) 에러 메시지 (활동 검색 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "activitys": [
+                    {
+                        "start": "1628249722",
+                        "end": "1628249722",
+                        "place": "cafe",
+                        "type": "study",
+                        "description": "Study start!",
+                        "participants": "홍길동, 김철수"
+                    }
+                ],
+                "error": ""
+            }
+            ```
+            
+    2. Update - 활동 정보 갱신
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/activity/update | manager |
+
+        - Request
+            - update: (JSON) 갱신하고자 하는 활동 정보 (종류, 참여자, 시작일, 종료일, 장소, 설명 중 0개 이상 택)
+
+        - Request Body example
+            ```json
+            {
+                "update": {
+                    "start": "1628249722",
+                    "end": "1628249722",
+                    "place": "cafe",
+                    "type": "study",
+                    "description": "Study End!",
+                    "participants": "홍길동"
+                }
+            }
+            ```
+
+        - Response
+            - error: (string) 에러 메시지 (활동 정보 갱신 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "error": ""
+            }
+            ```
+            
+    3. Delete - 활동 삭제 처리
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/member/delete | manager |
+
+        - Request
+            - _id: (string) 삭제할 활동 id
+
+        - Request Body example
+            ```json
+            {
+                "_id": (string) "610d458b79e122ea1d150cd6"
+            }
+            ```
+
+        - Response
+            - error: (string) 에러 메시지 (활동 삭제 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "error": ""
+            }
+            ```
+            
+    4. Participants - 활동 참여자 목록 조회
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/activity/participants | manager |
+
+        - Request
+            - _id: (string) 참여자 목록을 볼 활동 id 
+
+        - Request Body example
+            ```json
+            {
+                "_id": "610d458b79e122ea1d150cd6"
+            }
+            ```
+
+        - Response
+            - members: (Array&lt;string&gt;) 활동 참여자 목록
+            - error: (string) 에러 메시지 (쿼리 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "members": [
+                    {
+                        "id": "20180000",
+                        "name": "홍길동",
+                        "department": "스포츠레저학과",
+                        "phone": "010-1234-5678",
+                        "email": "gildong@gmail.com",
+                        "grade": 4,
+                        "attendance": 0
+                    },
+                    {
+                        "id": "20190000",
+                        "name": "김철수",
+                        "department": "국어국문학과",
+                        "phone": "010-5678-1234",
+                        "email": "chulsoo@gmail.com",
+                        "grade": 3,
+                        "attendance": 0
+                    }
+                ],
+                "error": ""
+            }
+            ```
+
 <br>
 
 3. Fee
 
+    1. Create - 회비 내역 생성
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/fee/create | manager |
+
+        - Request
+            - year: (number) 년도
+            - semester: (number) 학기
+            - amount: (number) 금액
+
+        - Request Body example
+            ```json
+            {
+                "year": 2021,
+                "semester": 2,
+                "amount": 40000
+            }
+            ```
+
+        - Response
+            - error: (string) 에러 메시지 (회비 내역 생성 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "error": ""
+            }
+            ```
+            
+    2. Submit - 회비 납부 신청
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/fee/submit | member |
+
+        - Request
+            - member_id: (string) 학번
+            - year: (number) 년도
+            - semester: (number) 학기
+            - amount: (number) 금액
+
+        - Request Body example
+            ```json
+            {   
+                "member_id": "20190000",
+                "year": 2021,
+                "semester": 2,
+                "amount": 20000
+            }
+            ```
+
+        - Response
+            - error: (string) 에러 메시지 (회비 납부 신청 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "error": ""
+            }
+            ```
+            
+    3. Amount - 회비 납부 조회
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/fee/create | manager |
+
+        - Request
+            - member_id: (string) 학번
+            - year: (number) 년도
+            - semester: (number) 학기
+
+        - Request Body example
+            ```json
+            {
+                "member_id": "20190000",
+                "year": 2021,
+                "semester": 2,
+            }
+            ```
+
+        - Response
+            - sum: (number) 총 납부한 회비 금액
+            - error: (string) 에러 메시지 (회비 납부 조회 성공 시 "")
+
+        - Response Body example
+            ```json
+            {
+                "sum": 20000,
+                "error": ""
+            }
+            ```
 <br>
 
 4. Notification
