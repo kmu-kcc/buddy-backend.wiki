@@ -708,7 +708,7 @@
                     "papplies": [
                         {
                             "id": "20172229",
-                            "name": "권호석",
+                            "name": "홍길동",
                             "department": "나노전자물리학과",
                             "grade": "1",
                             "phone": "010-2021-0001",
@@ -717,11 +717,11 @@
                         },
                         {
                             "id": "20171718",
-                            "name": "맹산하",
+                            "name": "홍길동2",
                             "department": "정보보안암호수학과",
                             "grade": "1",
                             "phone": "010-2021-0001",
-                            "email": "hoseok1004@never.com",
+                            "email": "testmail2",
                             "attendance": 0
                         }
                     ]
@@ -943,7 +943,7 @@
                     "dones": [
                         {
                             "id": "20172229",
-                            "name": "권호석",
+                            "name": "홍길동",
                             "department": "나노전자물리학과",
                             "grade": "1",
                             "phone": "010-2021-0001",
@@ -952,11 +952,11 @@
                         },
                         {
                             "id": "20171718",
-                            "name": "맹산하",
+                            "name": "심청이",
                             "department": "정보보안암호수학과",
                             "grade": "1",
                             "phone": "010-2021-0001",
-                            "email": "hoseok1004@never.com",
+                            "email": "testmail2",
                             "attendance": 0
                         }
                     ]
@@ -993,7 +993,7 @@
                     "yets": [
                         {
                             "id": "20172229",
-                            "name": "권0석",
+                            "name": "홍길동",
                             "department": "나노전자물리학과",
                             "grade": "1",
                             "phone": "010-2021-0001",
@@ -1002,11 +1002,11 @@
                         },
                         {
                             "id": "20171718",
-                            "name": "맹산0",
+                            "name": "심청이",
                             "department": "정보보안암호수학과",
                             "grade": "1",
                             "phone": "010-2021-0001",
-                            "email": "hoseok1004@never.com",
+                            "email": "testmail2",
                             "attendance": 0
                         }
                     ]
