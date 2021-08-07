@@ -932,7 +932,7 @@
             }
 
         - Response
-            - dones: (Array<JSON>) 회비 납부자 목록
+            - dones: (Array&lt;JSON&gt;) 회비 납부자 목록
             - error: (string) 에러 메시지 (쿼리 성공 시 "")
 
         - Response Body example
@@ -982,7 +982,7 @@
             }
 
         - Response
-            - dones: (Array<JSON>) 미납자 목록
+            - dones: (Array&lt;JSON&gt;) 미납자 목록
             - error: (string) 에러 메시지 (쿼리 성공 시 "")
 
         - Response Body example
@@ -1031,7 +1031,7 @@
             }
 
         - Response
-            - logs: (Array<JSON>) 회비 내역
+            - logs: (Array&lt;JSON&gt;) 회비 내역
             - error: (string) 에러 메시지 (쿼리 성공 시 "")
 
         - Response Body example
