@@ -1207,7 +1207,7 @@
 
         | method | route | priviledge |
         | :---: | :---: | :---: |
-        | POST | /api/v1/activity/applyc | manager |
+        | POST | /api/v1/fee/approve | manager |
     
         - Request
             - ids : (&lt;Array&gt;string) 납부 요청 목록
@@ -1236,7 +1236,7 @@
 
         | method | route | priviledge |
         | :---: | :---: | :---: |
-        | POST | /api/v1/activity/applyc | manager |
+        | POST | /api/v1/fee/reject | manager |
     
         - Request
             - ids : (&lt;Array&gt;string) 납부 요청 목록
@@ -1265,7 +1265,7 @@
 
         | method | route | priviledge |
         | :---: | :---: | :---: |
-        | POST | /api/v1/activity/applyc | manager |
+        | POST | /api/v1/fee/deposit | manager |
     
         - Request
             - year : (string) 연도
