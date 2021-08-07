@@ -528,13 +528,13 @@
             ```
 
         - Response
-            - activitys: (Array&lt;string&gt;) 활동 검색 결과
+            - activities: (Array&lt;string&gt;) 활동 검색 결과
             - error: (string) 에러 메시지 (활동 검색 성공 시 "")
 
         - Response Body example
             ```json
             {
-                "activitys": [
+                "activities": [
                     {
                         "start": "1628249722",
                         "end": "1628249722",
