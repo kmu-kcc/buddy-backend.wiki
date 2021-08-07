@@ -790,11 +790,11 @@
             }
             ```
 
-    9. CancleP - 활동 참여 신청 취소
+    9. CancelP - 활동 참여 신청 취소
 
         | method | route | priviledge |
         | :---: | :---: | :---: |
-        | PUT | /api/v1/activity/canclep | member |
+        | PUT | /api/v1/activity/cancelp | member |
         
         - Request
             - _id : (string) 활동 고유 ID
