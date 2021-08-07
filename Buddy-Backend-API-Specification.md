@@ -522,7 +522,7 @@
                     "place": "cafe",
                     "type": "study",
                     "description": "Study",
-                    "participants: "홍길동"
+                    "participants": "홍길동"
                 }
             }
             ```
