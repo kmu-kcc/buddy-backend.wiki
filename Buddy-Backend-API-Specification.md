@@ -817,6 +817,149 @@
             }
             ```
 
+    10. ApplyC - 활동 참여 취소 신청
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/activity/applyc | member |
+    
+        - Request
+            - activity_id: (string) 활동 ID
+            - member_id: (string) 신청자 ID
+        
+        - Request Body example
+            ```json
+            {
+                "activity_id": "610bf6b09a38451598148a25",
+                "member_id": "610bf6b09a38451598148a55",
+            }
+            ```
+        
+        - Response
+            - error: (string) 에러 메시지 (정상 처리 시 "")
+        
+        - Response Body example
+            ```json
+            {
+                "error": "mongo: no such documents"
+            }
+            ```
+
+    11. CancelC - 활동 참여 취소 신청 취소
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/activity/cancelc | member |
+    
+        - Request
+            - activity_id: (string) 활동 ID
+            - member_id: (string) 신청자 ID
+        
+        - Request Body example
+            ```json
+            {
+                "activity_id": "610bf6b09a38451598148a25",
+                "member_id": "610bf6b09a38451598148a55",
+            }
+            ```
+        
+        - Response
+            - error: (string) 에러 메시지 (정상 처리 시 "")
+        
+        - Response Body example
+            ```json
+            {
+                "error": "mongo: no such documents"
+            }
+            ```
+
+    12. Capplies - 취소 신청자 리스트 조회
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/activity/capplies | manager |
+    
+        - Request
+            - activity_id: (string) 활동 ID
+        
+        - Request Body example
+            ```json
+            {
+                "activity_id": "610bf6b09a38451598148a25",
+            }
+            ```
+        
+        - Response
+            - participants: (&lt;Array&gt;string) 참가자 리스트
+            - error: (string) 에러 메시지 (정상 처리 시 "")
+        
+        - Response Body example
+            ```json
+            {
+                "participants": [
+                    "20000808"
+                    "19990803"
+                ],
+                "error": "mongo: no such documents"
+            }
+            ```    
+
+    13. ApproveC - 참여 취소 신청 승인
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/activity/approvec | manager |
+    
+        - Request
+            - activity_id: (string) 활동 ID
+            - member_id : (string) 멤버 ID
+        
+        - Request Body example
+            ```json
+            {
+                "activity_id": "690bf6b09a38451598148a25",
+                "member_id": "610bf6b09a38451598148a55"
+            }
+            ```
+        
+        - Response
+            - error: (string) 에러 메시지 (정상 처리 시 "")
+        
+        - Response Body example
+            ```json
+            {
+                "error": "mongo: no such documents"
+            }
+            ```
+
+    14. RejectC - 참여 취소 신청 거부
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/activity/rejectc | manager |
+    
+        - Request
+            - activity_id: (string) 활동 ID
+            - member_id : (string) 멤버 ID
+        
+        - Request Body example
+            ```json
+            {
+                "activity_id": "610bf6b09a38451598148a25",
+                "member_id": "610bf6b09a38451598148a55"
+            }
+            ```
+        
+        - Response
+            - error: (string) 에러 메시지 (정상 처리 시 "")
+        
+        - Response Body example
+            ```json
+            {
+                "error": "mongo: no such documents"
+            }
+            ```
+
 <br>
 
 3. Fee
