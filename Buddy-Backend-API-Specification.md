@@ -890,13 +890,13 @@
             ```
         
         - Response
-            - participants: (&lt;Array&gt;string) 참가자 리스트
+            - participants: (Array&lt;string&gt;) 참가자 리스트
             - error: (string) 에러 메시지 (정상 처리 시 "")
         
         - Response Body example
             ```json
             {
-                "participants": [
+                [
                     "20000808"
                     "19990803"
                 ],
@@ -1200,6 +1200,94 @@
                     ]
                 },
                 "error": ""
+            }
+            ```
+
+    11. Approve - 회비 납부 요청 승인
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/activity/applyc | manager |
+    
+        - Request
+            - ids : (&lt;Array&gt;string) 납부 요청 목록
+        
+        - Request Body example
+            ```json
+            {
+                "ids": [
+                    610bf6b09a38451598148a25",
+                    "610bf6b09a38451598148a55",
+                ]
+            }
+            ```
+        
+        - Response
+            - error: (string) 에러 메시지 (정상 처리 시 "")
+        
+        - Response Body example
+            ```json
+            {
+                "error": "mongo: no such documents"
+            }
+            ```    
+
+    12. Reject - 회비 납부 처리 (거부)
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/activity/applyc | manager |
+    
+        - Request
+            - ids : (&lt;Array&gt;string) 납부 요청 목록
+        
+        - Request Body example
+            ```json
+            {
+                "ids": [
+                    610bf6b09a38451598148a25",
+                    "610bf6b09a38451598148a55",
+                ]
+            }
+            ```
+        
+        - Response
+            - error: (string) 에러 메시지 (정상 처리 시 "")
+        
+        - Response Body example
+            ```json
+            {
+                "error": "mongo: no such documents"
+            }
+            ```    
+
+    13. Deposit - 입금/지출 처리
+
+        | method | route | priviledge |
+        | :---: | :---: | :---: |
+        | POST | /api/v1/activity/applyc | manager |
+    
+        - Request
+            - year : (string) 연도
+            - semester : (string) 학기
+            - amount : (string) 금액
+
+        - Request Body example
+            ```json
+            {
+                "year" : "2021",
+                "semester" : "4",
+                "amount" : "10000"
+            }
+            ```
+        
+        - Response
+            - error: (string) 에러 메시지 (정상 처리 시 "")
+        
+        - Response Body example
+            ```json
+            {
+                "error": "mongo: no such documents"
             }
             ```
 
