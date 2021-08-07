@@ -593,7 +593,7 @@
         - Request Body example
             ```json
             {
-                "_id": (string) "610d458b79e122ea1d150cd6"
+                "_id": "610d458b79e122ea1d150cd6"
             }
             ```
 
